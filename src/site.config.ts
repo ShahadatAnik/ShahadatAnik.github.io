@@ -654,12 +654,15 @@ export const siteConfig = {
 			},
 		},
 		{
-			image: '/assets/logos/miet.webp',
-			logo: true,
+			image: '/assets/gallery/miet-2022.webp',
+			alt: {
+				en: 'With my two co-authors in front of the MIET 2022 banner, holding our presentation certificate',
+				ko: 'MIET 2022 현수막 앞에서 공저자 두 명과 함께 발표 인증서를 들고',
+			},
 			event: { en: 'MIET 2022 conference', ko: 'MIET 2022 학술대회' },
 			description: {
-				en: 'With my co-authors, holding the certificate for our e-waste management paper.',
-				ko: '공저자들과 함께 전자폐기물 관리 시스템 논문 인증서를 들고.',
+				en: 'Presented our e-waste management system paper at the International Conference on Machine Intelligence and Emerging Technologies, together with my co-authors.',
+				ko: '공저자들과 함께 MIET 2022(International Conference on Machine Intelligence and Emerging Technologies)에서 전자폐기물 관리 시스템 논문을 발표했습니다.',
 			},
 			date: '2022-09',
 			place: { en: 'Noakhali, Bangladesh', ko: '방글라데시 노아칼리' },
