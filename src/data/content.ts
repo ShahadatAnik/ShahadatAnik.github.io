@@ -145,6 +145,7 @@ export interface GalleryRecord {
   url?: string
   sample: boolean
   logo: boolean
+  coverPosition?: string
 }
 
 // Newest first, whatever order they are written in the config.
@@ -158,6 +159,7 @@ const gallery: GalleryRecord[] = [...(siteConfig.gallery as GalleryItem[])].sort
   url: g.url,
   sample: g.sample ?? false,
   logo: g.logo ?? false,
+  coverPosition: g.coverPosition,
 }))
 
 const monthOf = (h: { month?: number }) => h.month ?? 0

@@ -91,6 +91,11 @@ interface GalleryBase {
 	sample?: boolean;
 	/** True when `image` is a logo, not a photo: it is shown whole on a plain panel instead of cropped to fill. */
 	logo?: boolean;
+	/**
+	 * Which part of the cover photo the card keeps when it crops it to 4:3 (CSS object-position), e.g. 'center 30%' to
+	 * keep more of the top of a portrait photo. The viewer always shows the whole photo.
+	 */
+	coverPosition?: string;
 }
 
 /**
@@ -640,12 +645,16 @@ export const siteConfig = {
 			place: { en: 'Kyung Hee University, Korea', ko: '경희대학교, 대한민국' },
 		},
 		{
-			image: '/assets/logos/ewu.png',
-			logo: true,
+			images: ['/assets/gallery/convocation-1.webp', '/assets/gallery/convocation-2.webp'],
+			coverPosition: 'center 28%',
+			alt: {
+				en: 'In cap and gown at East West University on convocation day',
+				ko: '졸업식 날 이스트웨스트대학교에서 학사모와 가운을 입고',
+			},
 			event: { en: 'Convocation · Cum Laude', ko: '졸업식 · 우등 졸업' },
 			description: {
-				en: 'Receiving my degree from the Vice-Chancellor of East West University, graduating Cum Laude.',
-				ko: '이스트웨스트대학교 총장님께 학위를 받으며 우등(Cum Laude)으로 졸업했습니다.',
+				en: 'Convocation day at East West University: graduating Cum Laude with a B.Sc. in Computer Science and Engineering.',
+				ko: '이스트웨스트대학교 졸업식 날. 컴퓨터공학 학사 학위를 우등(Cum Laude)으로 받았습니다.',
 			},
 			date: '2024-02',
 			place: {

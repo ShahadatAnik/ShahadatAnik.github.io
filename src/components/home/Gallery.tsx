@@ -14,7 +14,7 @@ function GalleryCard({ item, onOpen }: { item: GalleryRecord; onOpen: (item: Gal
   const card = (
     <figure className="gallery-card">
       <div className={item.logo ? 'gallery-photo is-logo' : 'gallery-photo'}>
-        <img src={item.images[0]} alt={item.alt[lang]} width={800} height={600} loading="lazy" decoding="async" draggable={false} />
+        <img src={item.images[0]} alt={item.alt[lang]} width={800} height={600} loading="lazy" decoding="async" draggable={false} style={item.coverPosition ? { objectPosition: item.coverPosition } : undefined} />
         {item.sample && <span className="gallery-sample"><T k="sampleBadge" /></span>}
         {many && (
           <span className="gallery-count" aria-hidden="true">
