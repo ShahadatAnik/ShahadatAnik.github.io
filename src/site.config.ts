@@ -583,11 +583,32 @@ export const siteConfig = {
 
 	/** Skills, grouped (the group name shows when a chip is clicked). */
 	/**
-	 * Photos shown in the auto-scrolling gallery (newest first, sorted automatically).
+	 * Photos shown in the gallery grid (newest first, sorted automatically).
 	 * `sample: true` means the photo is still a demo image: the card shows a "Demo photo" badge. Put the real photo in
 	 * public/assets/gallery/, point `image` at it and delete `sample: true`.
 	 */
 	gallery: [
+		{
+			images: [
+				'/assets/gallery/kiie-2026-1.webp',
+				'/assets/gallery/kiie-2026-2.webp',
+				'/assets/gallery/kiie-2026-3.webp',
+				'/assets/gallery/kiie-2026-4.webp',
+				'/assets/gallery/kiie-2026-5.webp',
+				'/assets/gallery/kiie-2026-6.webp',
+			],
+			alt: {
+				en: 'At the KIIE 2026 Fall Conference and on the beach in Busan',
+				ko: '대한산업공학회 2026 추계학술대회와 부산 바닷가에서',
+			},
+			event: { en: 'KIIE 2026 Fall Conference', ko: '대한산업공학회 2026 추계학술대회' },
+			description: {
+				en: 'Two days at the Korean Institute of Industrial Engineers’ fall conference with the Kyung Hee group, themed on agentic AI for intelligent optimisation and autonomous decision-making. Sessions ran from LLM-driven scheduling heuristics to industrial anomaly detection and digital twins, and the evenings ended on the beach.',
+				ko: '경희대학교 동료들과 함께 대한산업공학회 추계학술대회에 이틀간 참석했습니다. "Agentic AI가 여는 산업공학의 미래"를 주제로 LLM 기반 스케줄링 휴리스틱부터 산업 이상탐지, 디지털 트윈까지 다양한 발표를 들었고, 저녁에는 바닷가를 걸었습니다.',
+			},
+			date: '2026-12-03',
+			place: { en: 'BPEX, Busan', ko: '부산항국제전시컨벤션센터(BPEX), 부산' },
+		},
 		{
 			images: [
 				'/assets/gallery/korea-bci-1.webp',

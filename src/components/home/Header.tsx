@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { B, Brand, LanguageSwitch, LanguageToggle, ThemeToggle, useLang } from '@/components/ui'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { NAV_ITEMS, localized } from '@/data/i18n'
@@ -15,6 +15,26 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null)
   const navRef = useRef<HTMLElement>(null)
   const switchRef = useRef<HTMLDivElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  // While the mobile menu is open, Escape closes it (focus goes back to the button) and so does a tap outside the header.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [menuOpen])
 
   // One passive, frame-throttled scroll listener: the progress bar is a compositor-only scaleX set directly on the element,
   // and React state changes only when a threshold is crossed.
@@ -79,15 +99,16 @@ export function Header() {
             <LanguageToggle lang={lang} target={{ to: '/{-$locale}' }} className="language-toggle" />
             <ThemeToggle />
             <button
+              ref={menuButtonRef}
               id="menu-toggle"
               type="button"
               className="icon-button menu-button"
-              aria-label="Open navigation / 메뉴 열기"
+              aria-label={menuOpen ? 'Close navigation / 메뉴 닫기' : 'Open navigation / 메뉴 열기'}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               onClick={() => setMenuOpen((open) => !open)}
             >
-              <Menu aria-hidden="true" />
+              {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </button>
           </div>
         </div>

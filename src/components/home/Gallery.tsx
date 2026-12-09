@@ -1,5 +1,5 @@
 import { CalendarDays, ChevronLeft, ChevronRight, Images, MapPin, X } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { B, ExternalLink, Glyph, SectionHeading, T, useLang } from '@/components/ui'
 import { PROFILE_DATA, type GalleryRecord } from '@/data/content'
 import { T as STRINGS } from '@/data/i18n'
@@ -8,13 +8,13 @@ import { formatMonth } from '@/lib/format'
 const { gallery } = PROFILE_DATA
 
 /** One photo card: photo, date and place, the event name, and a short description. Events with several photos open the viewer. */
-function GalleryCard({ item, clone = false, onOpen }: { item: GalleryRecord; clone?: boolean; onOpen: (item: GalleryRecord) => void }) {
+function GalleryCard({ item, onOpen }: { item: GalleryRecord; onOpen: (item: GalleryRecord) => void }) {
   const lang = useLang()
   const many = item.images.length > 1
   const card = (
     <figure className="gallery-card">
       <div className={item.logo ? 'gallery-photo is-logo' : 'gallery-photo'}>
-        <img src={item.images[0]} alt={clone ? '' : item.alt[lang]} width={800} height={600} loading="lazy" decoding="async" draggable={false} />
+        <img src={item.images[0]} alt={item.alt[lang]} width={800} height={600} loading="lazy" decoding="async" draggable={false} />
         {item.sample && <span className="gallery-sample"><T k="sampleBadge" /></span>}
         {many && (
           <span className="gallery-count" aria-hidden="true">
@@ -34,7 +34,7 @@ function GalleryCard({ item, clone = false, onOpen }: { item: GalleryRecord; clo
   )
   const linked = item.url && !many
   return (
-    <li className="gallery-item" {...(clone ? { 'aria-hidden': true, inert: true } : {})}>
+    <li className="gallery-item">
       {linked ? <ExternalLink className="gallery-link" href={item.url!} arrow={false}>{card}</ExternalLink> : card}
       {many && (
         // Stretched over the whole card so the card stays valid markup (a figure cannot live inside a button).
@@ -123,32 +123,16 @@ function GalleryViewer({ item, onClose }: { item: GalleryRecord; onClose: () => 
   )
 }
 
-/**
- * Auto-scrolling photo strip. The cards are repeated so each half of the track is wider than any screen (otherwise
- * the loop would show a gap with only a few photos). The copies are added after the page has loaded, so the HTML stays
- * small and search engines see each photo once; they are hidden from screen readers and the keyboard. It pauses on hover
- * or focus, and becomes a plain swipeable row when motion is reduced or paused.
- */
-const MIN_CARDS_PER_HALF = 8
-
+/** Photo grid: two columns on phones (photo, date, place and title only), three from 720px (see .gallery-grid in polish.css). */
 export function Gallery() {
-  if (gallery.length === 0) return null
-  const [running, setRunning] = useState(false)
   const [viewing, setViewing] = useState<GalleryRecord | null>(null)
-  useEffect(() => setRunning(true), [])
-  const repeat = Math.max(1, Math.ceil(MIN_CARDS_PER_HALF / gallery.length))
-  // Before the page is interactive there is just one copy and the strip is still; then the copies appear and it starts.
-  const copies = Array.from({ length: running ? repeat * 2 : 1 }, (_, copy) => copy)
+  if (gallery.length === 0) return null
   return (
     <section className="gallery-section section" id="gallery">
       <div className="page-width">
         <SectionHeading eyebrow="GALLERY" title="galleryTitle" intro="galleryIntro" />
-      </div>
-      <div className="gallery-marquee" role="region" aria-label="Photo gallery / 사진 갤러리" tabIndex={0}>
-        <ul className={running ? 'gallery-track is-running' : 'gallery-track'} style={{ '--count': gallery.length * repeat } as CSSProperties}>
-          {copies.map((copy) =>
-            gallery.map((item) => <GalleryCard key={`${copy}-${item.images[0]}-${item.date}`} item={item} clone={copy > 0} onOpen={setViewing} />),
-          )}
+        <ul className="gallery-grid" aria-label="Photo gallery / 사진 갤러리">
+          {gallery.map((item) => <GalleryCard key={`${item.images[0]}-${item.date}`} item={item} onOpen={setViewing} />)}
         </ul>
       </div>
       {viewing && <GalleryViewer item={viewing} onClose={() => setViewing(null)} />}
