@@ -589,8 +589,16 @@ export const siteConfig = {
 	 */
 	gallery: [
 		{
-			image: '/assets/logos/skku.png',
-			logo: true,
+			images: [
+				'/assets/gallery/korea-bci-1.webp',
+				'/assets/gallery/korea-bci-2.webp',
+				'/assets/gallery/korea-bci-3.webp',
+				'/assets/gallery/korea-bci-4.webp',
+			],
+			alt: {
+				en: 'At the 1st Korea BCI Conference, Sungkyunkwan University',
+				ko: '성균관대학교에서 열린 제1회 한국 BCI 학술대회',
+			},
 			event: { en: '1st Korea BCI Conference', ko: '제1회 한국 BCI 학술대회' },
 			description: {
 				en: 'Attended with Myeonggu: a full day of back-to-back talks on where Brain-Computer Interfaces stand and where they are heading. We did not present this time, but seeing the work happening across Korea was genuinely motivating.',
