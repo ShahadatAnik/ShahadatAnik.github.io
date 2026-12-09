@@ -677,8 +677,11 @@ export const siteConfig = {
 			place: { en: 'Noakhali, Bangladesh', ko: '방글라데시 노아칼리' },
 		},
 		{
-			image: '/assets/logos/ewu.png',
-			logo: true,
+			image: '/assets/gallery/merit-scholarship.webp',
+			alt: {
+				en: 'Group selfie with fellow Merit Scholarship recipients on the East West University campus',
+				ko: '이스트웨스트대학교 캠퍼스에서 성적우수 장학금 동료 수상자들과 함께 찍은 단체 셀카',
+			},
 			event: {
 				en: 'Merit Scholarship award day',
 				ko: '성적우수 장학금 수여식',
